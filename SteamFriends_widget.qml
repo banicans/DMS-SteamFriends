@@ -7,6 +7,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
 
@@ -317,7 +318,7 @@ PluginComponent {
                 onHoveredChanged: hovered ? root.showBarTooltip(verticalPillColumn) : root.hideBarTooltip()
             }
 
-            DankIcon {
+            DIcon {
                 name: "contacts"
                 color: Theme.primary
                 size: root.iconSize
@@ -344,7 +345,7 @@ PluginComponent {
                 onHoveredChanged: hovered ? root.showBarTooltip(horizontalPillRow) : root.hideBarTooltip()
             }
 
-            DankIcon {
+            DIcon {
                 name: "group"
                 color: Theme.primary
                 size: root.iconSize
@@ -381,7 +382,7 @@ PluginComponent {
                     spacing: Theme.spacingS
 
                     // Sort button - icon-only, toggles the sorting order between alphabetical and status
-                    DankActionButton {
+                    DActionButton {
                         iconName: "sort"
                         iconSize: Theme.iconSizeSmall
                         iconColor: Theme.surfaceVariantText
@@ -393,7 +394,7 @@ PluginComponent {
                         }
                     }
                     // Refresh button - icon-only, refreshes the friend list by restarting the process. Spins while a fetch is running
-                    DankActionButton {
+                    DActionButton {
                         id: refreshButton
                         iconName: "refresh"
                         iconSize: Theme.iconSizeSmall
@@ -439,7 +440,7 @@ PluginComponent {
             }
 
             // Search box - filters the list by friend name or game
-            DankTextField {
+            DTextField {
                 width: parent.width - Theme.spacingM * 2
                 anchors.horizontalCenter: parent.horizontalCenter
                 placeholderText: "Search friends or games"
@@ -463,7 +464,7 @@ PluginComponent {
                     clip: true
                     color: "transparent"
 
-                    DankListView {
+                    DListView {
                         id: friendsListView
                         anchors.fill: parent
                         spacing: Theme.spacingS
@@ -556,7 +557,7 @@ PluginComponent {
                                 spacing: Theme.spacingS
 
                                 // Friend avatar
-                                DankCircularImage {
+                                DCircularImage {
                                     width: 36
                                     height: 36
                                     anchors.verticalCenter: parent.verticalCenter
